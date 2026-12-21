@@ -1,0 +1,1791 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap");
+
+/* ========================================
+   HOSPITAL ERP THEME
+======================================== */
+
+.billing-page {
+    --bill-primary: #168b83;
+    --bill-primary-dark: #10736d;
+    --bill-primary-light: #eaf7f4;
+
+    --bill-heading: #183b43;
+    --bill-text: #526d73;
+    --bill-muted: #829398;
+
+    --bill-border: #e3ecee;
+    --bill-background: #f4f9f8;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+
+    color: var(--bill-heading);
+    background: var(--bill-background);
+
+    font-family: "Nunito Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+
+    overflow-x: hidden;
+}
+
+.billing-page *,
+.billing-page *::before,
+.billing-page *::after {
+    box-sizing: border-box;
+}
+
+.billing-page button,
+.billing-page input,
+.billing-page select,
+.billing-page textarea,
+.billing-page a {
+    font-family: inherit;
+}
+
+.billing-page button:focus-visible,
+.billing-page input:focus-visible,
+.billing-page select:focus-visible,
+.billing-page textarea:focus-visible,
+.billing-page a:focus-visible {
+    outline: 3px solid rgba(22, 139, 131, 0.22);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.billing-main {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 25px clamp(16px, 3vw, 32px) 24px;
+}
+
+.billing-main-loading {
+    min-height: 100vh;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.billing-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 26px;
+}
+
+.billing-dashboard-button,
+.billing-list-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 41px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.billing-dashboard-button {
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #cfe9e2;
+}
+
+.billing-dashboard-button:hover {
+    color: #ffffff;
+    background: var(--bill-primary-dark);
+    border-color: var(--bill-primary-dark);
+
+    box-shadow: 0 4px 12px rgba(22, 139, 131, 0.16);
+    transform: translateY(-1px);
+}
+
+.billing-list-button {
+    color: var(--bill-text);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+}
+
+.billing-list-button:hover {
+    color: #ffffff;
+    background: var(--bill-primary-dark);
+    border-color: var(--bill-primary-dark);
+
+    box-shadow: 0 4px 12px rgba(22, 139, 131, 0.13);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.billing-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 24px;
+
+    animation: billingFadeUp 0.4s ease both;
+}
+
+.billing-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--bill-primary-dark);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.35px;
+}
+
+.billing-page-header h1 {
+    margin: 0;
+
+    color: var(--bill-heading);
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+}
+
+.billing-page-header p {
+    max-width: 650px;
+    margin: 8px 0 0;
+
+    color: var(--bill-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.billing-page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 13px;
+
+    color: var(--bill-primary-dark);
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.billing-page-badge > span {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+
+    background: var(--bill-primary);
+    border-radius: 50%;
+}
+
+/* ========================================
+   COMMON CARDS
+======================================== */
+
+.billing-card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 22px;
+
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 13px;
+
+    box-shadow: 0 5px 22px rgba(28, 67, 75, 0.045);
+
+    overflow: visible;
+
+    animation: billingFadeUp 0.45s ease both;
+}
+
+.billing-card:last-child {
+    margin-bottom: 0;
+}
+
+.billing-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 21px 23px;
+
+    border-bottom: 1px solid var(--bill-border);
+}
+
+.billing-section-number {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d9eee7;
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.billing-section-heading > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.billing-section-heading h2 {
+    margin: 0;
+
+    color: var(--bill-heading);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.billing-section-heading p {
+    margin: 5px 0 0;
+
+    color: var(--bill-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.billing-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    margin: 0 0 20px;
+    padding: 13px 15px;
+
+    color: #a43f46;
+    background: #fff2f2;
+    border: 1px solid #f1d4d6;
+    border-radius: 8px;
+
+    animation: billingFadeUp 0.25s ease both;
+}
+
+.billing-error-icon {
+    display: grid;
+    place-items: center;
+
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+
+    color: #a43f46;
+    background: #ffffff;
+    border: 1px solid #f1d4d6;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.billing-error p {
+    flex: 1;
+    margin: 2px 0 0;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.billing-error-close {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+
+    color: #a43f46;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.billing-error-close:hover {
+    background: #ffe1e1;
+}
+
+/* ========================================
+   PATIENT SEARCH
+======================================== */
+
+.billing-search-area {
+    position: relative;
+    z-index: 5;
+
+    padding: 22px 23px;
+}
+
+.search-field,
+.medicine-search-field {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.search-field input,
+.medicine-search-field input {
+    display: block;
+
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 43px;
+
+    color: var(--bill-heading);
+    background: #fbfdfd;
+    border: 1px solid #dce7e9;
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    outline: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.search-field input::placeholder,
+.medicine-search-field input::placeholder {
+    color: #a0afb2;
+}
+
+.search-field input:focus,
+.medicine-search-field input:focus {
+    background: #ffffff;
+    border-color: var(--bill-primary);
+    box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.08);
+}
+
+.billing-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    z-index: 1;
+
+    color: var(--bill-primary-dark);
+    font-size: 25px;
+    line-height: 1;
+
+    transform: translateY(-54%);
+    pointer-events: none;
+}
+
+.billing-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    color: var(--bill-muted);
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-size: 20px;
+
+    transform: translateY(-50%);
+}
+
+.billing-search-clear:hover {
+    color: var(--bill-heading);
+    background: var(--bill-primary-light);
+}
+
+/* ========================================
+   SEARCH DROPDOWNS
+======================================== */
+
+.patient-dropdown,
+.medicine-dropdown {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 20;
+
+    width: 100%;
+    max-height: 270px;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 9px;
+
+    box-shadow: 0 12px 30px rgba(28, 67, 75, 0.12);
+
+    animation: billingFadeUp 0.18s ease both;
+}
+
+.patient-dropdown > button,
+.medicine-dropdown > button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    color: var(--bill-text);
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #edf2f2;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+}
+
+.patient-dropdown > button:last-child,
+.medicine-dropdown > button:last-child {
+    border-bottom: none;
+}
+
+.patient-dropdown > button:hover,
+.medicine-dropdown > button:hover {
+    background: #f0faf7;
+}
+
+.billing-dropdown-avatar,
+.billing-medicine-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d8eee7;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.billing-dropdown-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.billing-dropdown-info strong {
+    color: var(--bill-heading);
+    font-size: 11px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.billing-dropdown-info small {
+    color: var(--bill-muted);
+    font-size: 10px;
+}
+
+.billing-dropdown-arrow {
+    color: var(--bill-primary);
+    font-size: 17px;
+}
+
+.billing-dropdown-price {
+    flex: 0 0 auto;
+
+    color: var(--bill-primary-dark);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.dropdown-empty {
+    padding: 20px 14px;
+
+    color: var(--bill-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ========================================
+   SELECTED PATIENT
+======================================== */
+
+.billing-selected-patient {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin: 0 23px 22px;
+    padding: 15px;
+
+    background: #f6fbf9;
+    border: 1px solid #dceee7;
+    border-radius: 10px;
+
+    animation: billingFadeUp 0.25s ease both;
+}
+
+.billing-patient-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #1ca397, #10736d);
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.billing-selected-patient-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.billing-selected-patient-info > span {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--bill-primary-dark);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.billing-selected-patient-info h3 {
+    margin: 0;
+
+    color: var(--bill-heading);
+    font-size: 14px;
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+.billing-selected-patient-info p {
+    margin: 5px 0 0;
+
+    color: var(--bill-muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.billing-selected-check {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+
+    color: #137557;
+    background: #e0f5e9;
+    border: 1px solid #c8ebd7;
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* ========================================
+   PATIENT DETAILS
+======================================== */
+
+.billing-patient-details-card {
+    overflow: hidden;
+}
+
+.billing-change-patient-button {
+    flex: 0 0 auto;
+
+    padding: 8px 12px;
+
+    color: var(--bill-primary-dark);
+    background: #ffffff;
+    border: 1px solid #cfe2df;
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.billing-change-patient-button:hover {
+    color: #ffffff;
+    background: var(--bill-primary-dark);
+    border-color: var(--bill-primary-dark);
+}
+
+.patient-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+
+    padding: 8px 23px 22px;
+}
+
+.billing-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #edf2f2;
+}
+
+.billing-detail-item:nth-child(odd) {
+    border-right: 1px solid #edf2f2;
+}
+
+.billing-detail-item > span {
+    color: var(--bill-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.billing-detail-item > strong {
+    color: var(--bill-heading);
+    font-size: 12px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PRESCRIPTION DETAILS
+======================================== */
+
+.prescription-details-section {
+    margin: 0 23px 22px;
+    padding: 19px;
+
+    background: #fbfdfd;
+    border: 1px solid var(--bill-border);
+    border-radius: 10px;
+}
+
+.prescription-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 16px;
+}
+
+.prescription-details-header h3 {
+    margin: 0;
+
+    color: var(--bill-heading);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.billing-prescription-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 9px;
+
+    color: #137557;
+    background: #e5f7ed;
+    border: 1px solid #c8ebd7;
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.prescription-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 70px;
+    padding: 16px;
+
+    color: var(--bill-muted);
+    background: #ffffff;
+    border: 1px dashed #d7e6e4;
+    border-radius: 8px;
+
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.prescription-details-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.prescription-detail-card {
+    min-width: 0;
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 9px;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.prescription-detail-card:hover {
+    border-color: #bddfd6;
+    transform: translateY(-1px);
+}
+
+.prescription-number {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 13px;
+    padding: 6px 9px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border-radius: 6px;
+
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.prescription-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 15px;
+}
+
+.prescription-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.prescription-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.prescription-detail-item > span {
+    color: var(--bill-muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.prescription-detail-item > strong {
+    color: var(--bill-heading);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ADD MEDICINE
+======================================== */
+
+.billing-add-medicine-card {
+    overflow: visible;
+}
+
+.medicine-add-area {
+    padding: 22px 23px;
+}
+
+.medicine-search-field {
+    z-index: 4;
+}
+
+.add-medicine-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    margin-top: 17px;
+    padding: 17px;
+
+    background: #f6fbf9;
+    border: 1px solid #dceee7;
+    border-radius: 9px;
+
+    animation: billingFadeUp 0.25s ease both;
+}
+
+.billing-selected-medicine-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 145px;
+}
+
+.billing-selected-medicine-info > span {
+    color: var(--bill-primary-dark);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+.billing-selected-medicine-info > strong {
+    color: var(--bill-heading);
+    font-size: 12px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.billing-selected-medicine-info > small {
+    color: var(--bill-muted);
+    font-size: 10px;
+}
+
+.billing-add-quantity {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    width: 115px;
+    flex: 0 0 115px;
+}
+
+.billing-add-quantity label {
+    color: var(--bill-text);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.billing-add-quantity input {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+
+    color: var(--bill-heading);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+    border-radius: 7px;
+
+    font-size: 12px;
+    outline: none;
+}
+
+.billing-add-quantity input:focus {
+    border-color: var(--bill-primary);
+    box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.08);
+}
+
+.add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 10px 15px;
+
+    color: #ffffff;
+    background: var(--bill-primary);
+    border: 1px solid var(--bill-primary);
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.add-btn > span {
+    font-size: 17px;
+}
+
+.add-btn:hover {
+    background: var(--bill-primary-dark);
+    border-color: var(--bill-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   BILL ITEMS TABLE
+======================================== */
+
+.bill-section {
+    overflow: hidden;
+}
+
+.billing-item-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 28px;
+    padding: 6px 10px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d9eee7;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.billing-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.billing-table {
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    text-align: left;
+}
+
+.billing-table thead th {
+    padding: 14px 17px;
+
+    color: #647e83;
+    background: #f7fbfa;
+    border-bottom: 1px solid var(--bill-border);
+
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.billing-table tbody td {
+    padding: 14px 17px;
+
+    color: var(--bill-text);
+    border-bottom: 1px solid #edf2f2;
+
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.billing-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.billing-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+.billing-table-medicine {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.billing-table-medicine-icon {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d8eee7;
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.billing-table-medicine strong {
+    color: var(--bill-heading);
+    font-size: 11px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.table-quantity {
+    width: 76px;
+    min-height: 35px;
+    padding: 7px 8px;
+
+    color: var(--bill-heading);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 800;
+    outline: none;
+}
+
+.table-quantity:focus {
+    border-color: var(--bill-primary);
+    box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.08);
+}
+
+.billing-unit-price {
+    color: var(--bill-text);
+    white-space: nowrap;
+}
+
+.billing-line-total {
+    color: var(--bill-heading);
+    font-size: 11px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    display: grid;
+    place-items: center;
+
+    width: 31px;
+    height: 31px;
+
+    color: #b34249;
+    background: #fff2f2;
+    border: 1px solid #f2dada;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 18px;
+
+    transition: 0.2s ease;
+}
+
+.delete-btn:hover {
+    color: #ffffff;
+    background: #b84249;
+    border-color: #b84249;
+    transform: translateY(-1px);
+}
+
+/* Empty table */
+
+.empty-table {
+    padding: 36px 20px !important;
+
+    color: var(--bill-muted) !important;
+    text-align: center;
+}
+
+.empty-table > * {
+    display: block;
+}
+
+.billing-empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 53px;
+    height: 53px;
+    margin: 0 auto 12px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d8eee7;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.empty-table strong {
+    margin-bottom: 6px;
+
+    color: var(--bill-heading);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.empty-table > span:last-child {
+    color: var(--bill-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   BILL TOTALS
+======================================== */
+
+.billing-bottom {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 22px 23px;
+
+    background: #fbfdfd;
+    border-top: 1px solid var(--bill-border);
+}
+
+.billing-totals-card {
+    width: min(100%, 360px);
+}
+
+.billing-fee-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding: 11px 0;
+
+    color: var(--bill-text);
+    border-bottom: 1px solid #eaf0f0;
+
+    font-size: 11px;
+}
+
+.billing-fee-row > strong {
+    color: var(--bill-heading);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.grand-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-top: 5px;
+    padding: 15px 0;
+
+    color: var(--bill-heading);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.grand-total > strong {
+    color: var(--bill-primary-dark);
+    font-size: 24px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 45px;
+    margin-top: 8px;
+    padding: 12px 16px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #1ca397, #10736d);
+    border: 1px solid var(--bill-primary);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+
+    box-shadow: 0 4px 11px rgba(22, 139, 131, 0.13);
+
+    transition: 0.2s ease;
+}
+
+.submit-btn > span {
+    font-size: 15px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: var(--bill-primary-dark);
+    box-shadow: 0 6px 15px rgba(22, 139, 131, 0.19);
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ========================================
+   SUCCESS MODAL
+======================================== */
+
+.billing-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(19, 46, 50, 0.48);
+    backdrop-filter: blur(4px);
+
+    animation: billingModalFadeIn 0.2s ease both;
+}
+
+.billing-success-modal {
+    width: min(100%, 440px);
+    padding: 30px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 17px;
+
+    box-shadow: 0 25px 70px rgba(15, 50, 55, 0.2);
+
+    animation: billingModalPop 0.3s ease both;
+}
+
+.billing-success-icon {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 16px;
+
+    color: #137557;
+    background: #e5f7ed;
+    border: 1px solid #c8ebd7;
+    border-radius: 50%;
+
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.billing-success-eyebrow {
+    color: var(--bill-primary-dark);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.billing-success-modal h2 {
+    margin: 9px 0;
+
+    color: var(--bill-heading);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.billing-success-modal > p {
+    margin: 7px 0;
+
+    color: var(--bill-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.billing-success-id {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 7px 11px;
+
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #d8eee7;
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.billing-success-total {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin: 22px 0;
+    padding: 18px;
+
+    background: #f7fbfa;
+    border: 1px solid var(--bill-border);
+    border-radius: 10px;
+}
+
+.billing-success-total > span {
+    color: var(--bill-muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.billing-success-total > strong {
+    color: var(--bill-primary-dark);
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.billing-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.billing-modal-see-btn,
+.billing-modal-ok-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 41px;
+    min-width: 110px;
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.billing-modal-see-btn {
+    color: var(--bill-primary-dark);
+    background: var(--bill-primary-light);
+    border: 1px solid #cfe9e2;
+}
+
+.billing-modal-see-btn:hover {
+    color: #ffffff;
+    background: var(--bill-primary-dark);
+}
+
+.billing-modal-ok-btn {
+    color: #ffffff;
+    background: var(--bill-primary-dark);
+    border: 1px solid var(--bill-primary-dark);
+}
+
+.billing-modal-ok-btn:hover {
+    background: #0b5c57;
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.billing-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: min(100%, 540px);
+    min-height: 260px;
+
+    margin: 40px auto;
+    padding: 32px 22px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid var(--bill-border);
+    border-radius: 13px;
+    box-shadow: 0 5px 22px rgba(28, 67, 75, 0.05);
+}
+
+.billing-loading-spinner {
+    width: 39px;
+    height: 39px;
+    margin-bottom: 16px;
+
+    border: 4px solid #dcefeb;
+    border-top-color: var(--bill-primary);
+    border-radius: 50%;
+
+    animation: billingSpin 0.8s linear infinite;
+}
+
+.billing-loading h2 {
+    margin: 0;
+
+    color: var(--bill-heading);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.billing-loading p {
+    margin: 8px 0 0;
+
+    color: var(--bill-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.billing-small-spinner {
+    display: inline-block;
+
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+
+    border: 2px solid rgba(22, 139, 131, 0.2);
+    border-top-color: var(--bill-primary);
+    border-radius: 50%;
+
+    animation: billingSpin 0.7s linear infinite;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.billing-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 17px 0 4px;
+
+    color: var(--bill-muted);
+    border-top: 1px solid var(--bill-border);
+
+    font-size: 10px;
+}
+
+.billing-page-footer strong {
+    color: var(--bill-primary-dark);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes billingFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes billingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes billingModalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes billingModalPop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+    .billing-main {
+        padding: 20px 15px 22px;
+    }
+
+    .billing-navigation {
+        margin-bottom: 21px;
+    }
+
+    .billing-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .billing-section-heading {
+        padding: 18px 16px;
+    }
+
+    .billing-search-area,
+    .medicine-add-area {
+        padding: 18px 16px;
+    }
+
+    .billing-selected-patient {
+        margin-right: 16px;
+        margin-left: 16px;
+    }
+
+    .patient-form {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .prescription-details-section {
+        margin-right: 16px;
+        margin-left: 16px;
+        padding: 14px;
+    }
+
+    .billing-bottom {
+        padding: 18px 16px;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 520px) {
+    .billing-main {
+        padding: 15px 11px 19px;
+    }
+
+    .billing-navigation {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .billing-dashboard-button,
+    .billing-list-button {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .billing-page-header h1 {
+        font-size: 27px;
+    }
+
+    .billing-page-header p {
+        font-size: 11px;
+    }
+
+    .billing-section-heading {
+        align-items: flex-start;
+        gap: 9px;
+        padding: 16px 12px;
+    }
+
+    .billing-section-heading h2 {
+        font-size: 13px;
+    }
+
+    .billing-section-heading p {
+        font-size: 9px;
+    }
+
+    .billing-change-patient-button {
+        max-width: 100%;
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .billing-selected-patient {
+        gap: 10px;
+        margin-right: 12px;
+        margin-left: 12px;
+        padding: 12px;
+    }
+
+    .billing-patient-avatar {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+
+    .patient-form {
+        grid-template-columns: 1fr;
+        padding: 5px 12px 15px;
+    }
+
+    .billing-detail-item {
+        padding: 11px 8px;
+    }
+
+    .billing-detail-item:nth-child(odd) {
+        border-right: none;
+    }
+
+    .prescription-details-section {
+        margin-right: 12px;
+        margin-left: 12px;
+        padding: 12px;
+    }
+
+    .prescription-details-list {
+        grid-template-columns: 1fr;
+    }
+
+    .prescription-detail-grid {
+        gap: 12px;
+    }
+
+    .add-medicine-row {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 13px;
+    }
+
+    .billing-selected-medicine-info {
+        min-width: 0;
+    }
+
+    .billing-add-quantity {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .billing-item-count {
+        margin-left: auto;
+    }
+
+    .billing-bottom {
+        padding: 16px 12px;
+    }
+
+    .billing-totals-card {
+        width: 100%;
+    }
+
+    .grand-total > strong {
+        font-size: 22px;
+    }
+
+    .billing-page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .billing-success-modal {
+        padding: 23px 17px;
+    }
+
+    .billing-success-modal h2 {
+        font-size: 18px;
+    }
+
+    .billing-modal-actions {
+        flex-direction: column;
+    }
+
+    .billing-modal-see-btn,
+    .billing-modal-ok-btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .billing-page *,
+    .billing-page *::before,
+    .billing-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

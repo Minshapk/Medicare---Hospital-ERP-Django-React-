@@ -1,0 +1,5 @@
+<img
+    src="/images/doctor.png"
+    alt="Healthcare Professional"
+    className="doctor-image"
+/>

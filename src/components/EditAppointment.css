@@ -1,0 +1,798 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap");
+
+/* ========================================
+   HOSPITAL ERP THEME
+======================================== */
+
+.edit-appointment-page {
+    --ea-primary: #168b83;
+    --ea-primary-dark: #10736d;
+    --ea-primary-light: #eaf7f4;
+
+    --ea-heading: #183b43;
+    --ea-text: #526d73;
+    --ea-muted: #829398;
+
+    --ea-border: #e3ecee;
+    --ea-background: #f4f9f8;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+
+    color: var(--ea-heading);
+    background: var(--ea-background);
+
+    font-family: "Nunito Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+
+    overflow-x: hidden;
+}
+
+.edit-appointment-page *,
+.edit-appointment-page *::before,
+.edit-appointment-page *::after {
+    box-sizing: border-box;
+}
+
+.edit-appointment-page button,
+.edit-appointment-page input,
+.edit-appointment-page select,
+.edit-appointment-page textarea,
+.edit-appointment-page a {
+    font-family: inherit;
+}
+
+.edit-appointment-page button:focus-visible,
+.edit-appointment-page input:focus-visible,
+.edit-appointment-page select:focus-visible,
+.edit-appointment-page textarea:focus-visible,
+.edit-appointment-page a:focus-visible {
+    outline: 3px solid rgba(22, 139, 131, 0.22);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.edit-appointment-main {
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 25px clamp(16px, 3vw, 32px) 24px;
+}
+
+/* ========================================
+   TOP NAVIGATION
+======================================== */
+
+.edit-appointment-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin-bottom: 26px;
+}
+
+.edit-appointment-dashboard-button,
+.edit-appointment-list-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 41px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.edit-appointment-dashboard-button {
+    color: var(--ea-primary-dark);
+    background: var(--ea-primary-light);
+    border: 1px solid #cfe9e2;
+}
+
+.edit-appointment-dashboard-button > span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.edit-appointment-dashboard-button:hover {
+    color: #ffffff;
+    background: var(--ea-primary-dark);
+    border-color: var(--ea-primary-dark);
+
+    box-shadow: 0 4px 12px rgba(22, 139, 131, 0.17);
+    transform: translateY(-1px);
+}
+
+.edit-appointment-list-button {
+    color: var(--ea-text);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+}
+
+.edit-appointment-list-button > span {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.edit-appointment-list-button:hover {
+    color: #ffffff;
+    background: var(--ea-primary-dark);
+    border-color: var(--ea-primary-dark);
+
+    box-shadow: 0 4px 12px rgba(22, 139, 131, 0.13);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.edit-appointment-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 24px;
+
+    animation: editAppointmentFadeUp 0.4s ease both;
+}
+
+.edit-appointment-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--ea-primary-dark);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.35px;
+}
+
+.edit-appointment-page-header h1 {
+    margin: 0;
+
+    color: var(--ea-heading);
+    font-size: clamp(26px, 3vw, 33px);
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+}
+
+.edit-appointment-page-header p {
+    margin: 8px 0 0;
+
+    color: var(--ea-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.edit-appointment-record-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+
+    padding: 9px 12px;
+
+    color: var(--ea-primary-dark);
+    background: #ffffff;
+    border: 1px solid var(--ea-border);
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.edit-appointment-record-badge > span {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+
+    background: var(--ea-primary);
+    border-radius: 50%;
+}
+
+/* ========================================
+   MAIN FORM CARD
+======================================== */
+
+.edit-appointment-box {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid var(--ea-border);
+    border-radius: 13px;
+    box-shadow: 0 5px 22px rgba(28, 67, 75, 0.05);
+
+    animation: editAppointmentFadeUp 0.5s 0.05s ease both;
+}
+
+/* ========================================
+   CARD HEADING
+======================================== */
+
+.edit-appointment-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 22px 25px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--ea-border);
+}
+
+.edit-appointment-card-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    color: var(--ea-primary-dark);
+    background: var(--ea-primary-light);
+    border: 1px solid #d8eee7;
+    border-radius: 10px;
+
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.edit-appointment-card-heading h2 {
+    margin: 0;
+
+    color: var(--ea-heading);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.edit-appointment-card-heading p {
+    margin: 5px 0 0;
+
+    color: var(--ea-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FORM SECTIONS
+======================================== */
+
+.edit-appointment-section {
+    padding: 23px 25px 26px;
+}
+
+.edit-appointment-section + .edit-appointment-section {
+    padding-top: 22px;
+    border-top: 1px solid #edf2f2;
+}
+
+.edit-appointment-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 21px;
+}
+
+.edit-appointment-section-heading > span {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+
+    color: var(--ea-primary-dark);
+    background: var(--ea-primary-light);
+    border: 1px solid #d9eee7;
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.edit-appointment-section-heading h3 {
+    margin: 0;
+
+    color: var(--ea-heading);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.edit-appointment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.edit-appointment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.edit-appointment-field.edit-appointment-full {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   LABELS
+======================================== */
+
+.edit-appointment-field label {
+    color: var(--ea-text);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.edit-appointment-field label > span {
+    color: #c13e47;
+}
+
+.edit-appointment-field-hint {
+    color: var(--ea-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   INPUTS, SELECTS AND TEXTAREAS
+======================================== */
+
+.edit-appointment-field input,
+.edit-appointment-field select,
+.edit-appointment-field textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 11px 12px;
+
+    color: var(--ea-heading);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+    border-radius: 7px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.edit-appointment-field select {
+    cursor: pointer;
+}
+
+.edit-appointment-field textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.edit-appointment-field input::placeholder,
+.edit-appointment-field textarea::placeholder {
+    color: #a0afb2;
+}
+
+.edit-appointment-field input:hover,
+.edit-appointment-field select:hover,
+.edit-appointment-field textarea:hover {
+    border-color: #bdcfce;
+}
+
+.edit-appointment-field input:focus,
+.edit-appointment-field select:focus,
+.edit-appointment-field textarea:focus {
+    background: #ffffff;
+    border-color: var(--ea-primary);
+    box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.08);
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.edit-appointment-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 19px 25px;
+
+    background: #fbfdfd;
+    border-top: 1px solid var(--ea-border);
+}
+
+.edit-appointment-required-note {
+    margin: 0;
+
+    color: var(--ea-muted);
+    font-size: 10px;
+}
+
+.edit-appointment-required-note > span {
+    color: #c13e47;
+    font-weight: 900;
+}
+
+.edit-appointment-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.edit-appointment-cancel-button,
+.edit-appointment-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 115px;
+    min-height: 41px;
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 900;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Cancel */
+
+.edit-appointment-cancel-button {
+    color: var(--ea-text);
+    background: #ffffff;
+    border: 1px solid #dce7e9;
+}
+
+.edit-appointment-cancel-button:hover:not(:disabled) {
+    color: var(--ea-heading);
+    background: #f2f6f6;
+    border-color: #bdcfce;
+}
+
+/* Update */
+
+.edit-appointment-save-button {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #1ca397,
+        var(--ea-primary-dark)
+    );
+
+    border: 1px solid var(--ea-primary);
+    box-shadow: 0 4px 11px rgba(22, 139, 131, 0.13);
+}
+
+.edit-appointment-save-button:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--ea-primary-dark);
+
+    box-shadow: 0 6px 15px rgba(22, 139, 131, 0.19);
+    transform: translateY(-1px);
+}
+
+.edit-appointment-cancel-button:disabled,
+.edit-appointment-save-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.edit-appointment-button-spinner {
+    display: inline-block;
+
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+
+    animation: editAppointmentSpin 0.7s linear infinite;
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.edit-appointment-state-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: min(540px, 100%);
+    min-height: 260px;
+
+    margin: 40px auto;
+    padding: 32px 22px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid var(--ea-border);
+    border-radius: 13px;
+    box-shadow: 0 5px 22px rgba(28, 67, 75, 0.05);
+}
+
+.edit-appointment-state-card h2 {
+    margin: 0;
+
+    color: var(--ea-heading);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.edit-appointment-state-card p {
+    max-width: 400px;
+    margin: 0;
+
+    color: var(--ea-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.edit-appointment-spinner {
+    width: 39px;
+    height: 39px;
+    margin-bottom: 4px;
+
+    border: 4px solid #dcefeb;
+    border-top-color: var(--ea-primary);
+    border-radius: 50%;
+
+    animation: editAppointmentSpin 0.8s linear infinite;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.edit-appointment-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 17px 0 4px;
+
+    color: var(--ea-muted);
+    border-top: 1px solid var(--ea-border);
+
+    font-size: 10px;
+}
+
+.edit-appointment-footer strong {
+    color: var(--ea-primary-dark);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes editAppointmentFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes editAppointmentSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 700px) {
+    .edit-appointment-main {
+        padding: 19px 15px 22px;
+    }
+
+    .edit-appointment-navigation {
+        margin-bottom: 20px;
+    }
+
+    .edit-appointment-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .edit-appointment-card-heading {
+        padding: 18px 16px;
+    }
+
+    .edit-appointment-section {
+        padding: 20px 16px 22px;
+    }
+
+    .edit-appointment-section + .edit-appointment-section {
+        padding-top: 19px;
+    }
+
+    .edit-appointment-form-grid {
+        gap: 17px;
+    }
+
+    .edit-appointment-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px 16px;
+    }
+
+    .edit-appointment-action-group {
+        width: 100%;
+    }
+
+    .edit-appointment-cancel-button,
+    .edit-appointment-save-button {
+        flex: 1 1 0;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+    .edit-appointment-main {
+        padding: 15px 11px 19px;
+    }
+
+    .edit-appointment-navigation {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .edit-appointment-dashboard-button,
+    .edit-appointment-list-button {
+        width: 100%;
+        min-height: 39px;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .edit-appointment-page-header h1 {
+        font-size: 27px;
+    }
+
+    .edit-appointment-page-header p {
+        font-size: 11px;
+    }
+
+    .edit-appointment-card-heading h2 {
+        font-size: 14px;
+    }
+
+    .edit-appointment-card-heading p {
+        font-size: 9px;
+    }
+
+    .edit-appointment-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .edit-appointment-field.edit-appointment-full {
+        grid-column: auto;
+    }
+
+    .edit-appointment-section-heading h3 {
+        font-size: 13px;
+    }
+
+    .edit-appointment-field input,
+    .edit-appointment-field select,
+    .edit-appointment-field textarea {
+        font-size: 12px;
+    }
+
+    .edit-appointment-action-group {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .edit-appointment-cancel-button,
+    .edit-appointment-save-button {
+        width: 100%;
+        flex: auto;
+    }
+
+    .edit-appointment-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-appointment-page *,
+    .edit-appointment-page *::before,
+    .edit-appointment-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

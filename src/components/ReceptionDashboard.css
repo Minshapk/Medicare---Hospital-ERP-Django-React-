@@ -1,0 +1,1243 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --reception-teal: #087f73;
+  --reception-teal-dark: #06685f;
+  --reception-teal-light: #e8f7f4;
+  --reception-bg: #f3f8f8;
+  --reception-white: #ffffff;
+  --reception-heading: #183f43;
+  --reception-text: #647b7d;
+  --reception-border: #e4eeee;
+  --reception-shadow: 0 8px 28px rgba(24, 63, 67, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.reception-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--reception-bg);
+  color: var(--reception-heading);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.reception-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 258px;
+  min-height: 100vh;
+  padding: 28px 18px 20px;
+  overflow-y: auto;
+  background: var(--reception-white);
+  border-right: 1px solid var(--reception-border);
+}
+
+/* BRAND */
+
+.reception-brand {
+  padding: 0 8px 26px;
+  border-bottom: 1px solid #edf2f2;
+}
+
+.reception-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reception-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #11a494, #06685f);
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(8, 127, 115, 0.2);
+}
+
+.reception-brand-logo span {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reception-brand-name h2 {
+  margin: 0;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+/* Small rectangle label beneath Medicare */
+
+.reception-brand-subtitle {
+  display: inline-block;
+  margin: 8px 0 0 58px;
+  padding: 4px 9px;
+  color: var(--reception-teal);
+  background: var(--reception-teal-light);
+  border: 1px solid #ccebe5;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.reception-menu-label {
+  margin: 27px 10px 13px;
+  color: #9aadae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* MENU */
+
+.reception-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reception-menu-link {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 47px;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  color: #637a7c;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reception-menu-link:hover {
+  color: var(--reception-teal);
+  background: #f0f9f7;
+  transform: translateX(2px);
+}
+
+.reception-menu-link.active {
+  color: var(--reception-teal-dark);
+  background: var(--reception-teal-light);
+  border-color: #d7efea;
+  font-weight: 800;
+}
+
+.reception-menu-link.active::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -18px;
+  width: 4px;
+  background: var(--reception-teal);
+  border-radius: 0 4px 4px 0;
+  content: "";
+}
+
+.reception-menu-icon {
+  display: inline-flex;
+  width: 23px;
+  flex: 0 0 23px;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.reception-logout {
+  margin-top: 10px;
+  padding-top: 17px;
+  color: #cb5959;
+  border-top: 1px solid #edf2f2;
+  border-radius: 0 0 10px 10px;
+}
+
+.reception-logout:hover {
+  color: #b73535;
+  background: #fff1f1;
+}
+
+.reception-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 17px 10px 0;
+  color: #839798;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reception-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #1aac83;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e2f7ed;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.reception-content {
+  width: calc(100% - 258px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 258px;
+  padding: 34px 38px 20px;
+}
+
+.reception-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 33px;
+}
+
+.reception-topbar-heading {
+  min-width: 0;
+}
+
+.reception-eyebrow,
+.reception-section-kicker {
+  display: inline-block;
+  color: var(--reception-teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.reception-topbar-heading h1 {
+  margin: 9px 0 8px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(25px, 2.4vw, 33px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  line-height: 1.25;
+}
+
+.reception-topbar-heading p {
+  margin: 0;
+  color: var(--reception-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.reception-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BUTTONS */
+
+.reception-btn {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.reception-btn:hover {
+  transform: translateY(-2px);
+}
+
+.reception-btn-light {
+  color: var(--reception-heading);
+  background: #ffffff;
+  border-color: var(--reception-border);
+}
+
+.reception-btn-light:hover {
+  color: var(--reception-teal);
+  border-color: #b9e4dc;
+  box-shadow: var(--reception-shadow);
+}
+
+.reception-btn-primary {
+  color: #ffffff;
+  background: var(--reception-teal);
+  box-shadow: 0 5px 13px rgba(8, 127, 115, 0.15);
+}
+
+.reception-btn-primary:hover {
+  background: var(--reception-teal-dark);
+  box-shadow: 0 8px 17px rgba(8, 127, 115, 0.22);
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.reception-section {
+  margin-bottom: 34px;
+}
+
+.reception-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 19px;
+}
+
+.reception-section-heading h2 {
+  margin: 6px 0 5px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.reception-section-heading p {
+  margin: 0;
+  color: var(--reception-text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.reception-refresh-btn {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  color: var(--reception-teal);
+  background: #ffffff;
+  border: 1px solid var(--reception-border);
+  border-radius: 9px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reception-refresh-btn:hover {
+  background: var(--reception-teal-light);
+}
+
+.reception-refresh-btn span {
+  font-size: 18px;
+}
+
+/* =========================
+   DASHBOARD STAT CARDS
+========================= */
+
+.reception-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.reception-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 218px;
+  flex-direction: column;
+  padding: 20px 19px 17px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--reception-border);
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(24, 63, 67, 0.025);
+  animation: receptionFadeUp 0.45s ease both;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.reception-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  background: currentColor;
+  border-radius: 0 0 0 100%;
+  content: "";
+  opacity: 0.035;
+}
+
+.reception-card:hover {
+  transform: translateY(-4px);
+  border-color: #c9e8e2;
+  box-shadow: 0 12px 28px rgba(24, 63, 67, 0.075);
+}
+
+.patients-card {
+  color: #087f73;
+}
+
+.appointments-card {
+  color: #4686d7;
+}
+
+.registrations-card {
+  color: #9b6bce;
+}
+
+.billing-card {
+  color: #d18b36;
+}
+
+.reception-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reception-card-icon {
+  display: flex;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  align-items: center;
+  justify-content: center;
+  background: #e8f7f4;
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.patients-card .reception-card-icon {
+  color: #087f73;
+  background: #e8f7f4;
+}
+
+.appointments-card .reception-card-icon {
+  color: #4686d7;
+  background: #edf4ff;
+}
+
+.registrations-card .reception-card-icon {
+  color: #9b6bce;
+  background: #f5efff;
+}
+
+.billing-card .reception-card-icon {
+  color: #d18b36;
+  background: #fff5e7;
+}
+
+.reception-card-label {
+  color: #86999b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.reception-card-value {
+  margin: 18px 0 4px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 33px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.reception-card-value-text {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+}
+
+.reception-card-description {
+  min-height: 34px;
+  margin: 5px 0 15px;
+  color: var(--reception-text);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.reception-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--reception-teal);
+  border-top: 1px solid #edf2f2;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+}
+
+.reception-card-link:hover {
+  gap: 10px;
+}
+
+.reception-card-link span {
+  font-size: 16px;
+}
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.reception-quick-section {
+  margin-top: 7px;
+}
+
+.reception-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.reception-action-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 20px 17px;
+  background: #ffffff;
+  border: 1px solid var(--reception-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(24, 63, 67, 0.025);
+  text-decoration: none;
+  transition:
+    transform 0.23s ease,
+    box-shadow 0.23s ease,
+    border-color 0.23s ease;
+}
+
+.reception-action-card:hover {
+  transform: translateY(-3px);
+  border-color: #bfe5dd;
+  box-shadow: var(--reception-shadow);
+}
+
+.reception-action-icon {
+  display: flex;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.patient-action-icon {
+  color: #087f73;
+  background: #e8f7f4;
+}
+
+.appointment-action-icon {
+  color: #4686d7;
+  background: #edf4ff;
+}
+
+.billing-action-icon {
+  color: #d18b36;
+  background: #fff5e7;
+}
+
+.reception-action-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.reception-action-text h3 {
+  margin: 0 0 6px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.reception-action-text p {
+  margin: 0;
+  color: var(--reception-text);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.reception-action-arrow {
+  flex: 0 0 auto;
+  color: #93b6b1;
+  font-size: 19px;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reception-action-card:hover .reception-action-arrow {
+  color: var(--reception-teal);
+  transform: translateX(3px);
+}
+
+/* =========================
+   WELCOME INFORMATION PANEL
+========================= */
+
+.reception-info-panel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 27px;
+  padding: 21px 22px;
+  background: linear-gradient(115deg, #e8f7f4 0%, #f7fcfb 100%);
+  border: 1px solid #d9efea;
+  border-radius: 15px;
+}
+
+.reception-info-icon {
+  display: flex;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--reception-teal);
+  border-radius: 13px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.reception-info-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.reception-info-text h3 {
+  margin: 0 0 6px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.reception-info-text p {
+  margin: 0;
+  color: #627d7d;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.reception-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--reception-teal-dark);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.reception-info-link:hover {
+  color: #034e47;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.reception-loading-card {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: #ffffff;
+  border: 1px solid var(--reception-border);
+  border-radius: 16px;
+  box-shadow: var(--reception-shadow);
+  text-align: center;
+}
+
+.reception-spinner {
+  width: 43px;
+  height: 43px;
+  margin-bottom: 18px;
+  border: 4px solid #dff1ed;
+  border-top-color: var(--reception-teal);
+  border-radius: 50%;
+  animation: receptionSpin 0.8s linear infinite;
+}
+
+.reception-loading-card h2 {
+  margin: 0 0 8px;
+  color: var(--reception-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.reception-loading-card p {
+  margin: 0;
+  color: var(--reception-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.reception-dashboard-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 17px 19px;
+  color: #8d3434;
+  background: #fff6f5;
+  border: 1px solid #f5d7d4;
+  border-radius: 12px;
+}
+
+.reception-error-icon {
+  display: flex;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #d65d58;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.reception-dashboard-error strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.reception-dashboard-error p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.reception-retry-btn {
+  margin-top: 10px;
+  padding: 7px 12px;
+  color: #9e3333;
+  background: #ffffff;
+  border: 1px solid #efc6c3;
+  border-radius: 7px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reception-retry-btn:hover {
+  background: #fff0ef;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.reception-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 32px;
+  padding: 17px 2px 3px;
+  color: #8ca0a1;
+  border-top: 1px solid #e3ecec;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes receptionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes receptionFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   LAPTOP
+========================= */
+
+@media (max-width: 1300px) {
+  .reception-content {
+    padding-right: 26px;
+    padding-left: 26px;
+  }
+
+  .reception-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reception-card {
+    min-height: 205px;
+  }
+
+  .reception-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .reception-sidebar {
+    width: 220px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .reception-content {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+    padding: 27px 20px 18px;
+  }
+
+  .reception-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .reception-topbar-actions {
+    width: 100%;
+  }
+
+  .reception-info-panel {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .reception-info-text {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .reception-info-link {
+    margin-left: 63px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .reception-dashboard {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reception-sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: auto;
+    padding: 16px 16px 14px;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--reception-border);
+  }
+
+  .reception-brand {
+    padding: 0 2px 14px;
+  }
+
+  .reception-brand-top {
+    gap: 10px;
+  }
+
+  .reception-brand-logo {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 12px;
+  }
+
+  .reception-brand-logo span {
+    font-size: 27px;
+  }
+
+  .reception-brand-name h2 {
+    font-size: 21px;
+  }
+
+  .reception-brand-subtitle {
+    margin-top: 7px;
+    margin-left: 50px;
+    padding: 4px 8px;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .reception-menu-label {
+    margin: 15px 2px 9px;
+    font-size: 9px;
+  }
+
+  .reception-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .reception-menu-link {
+    min-width: 0;
+    min-height: 40px;
+    gap: 7px;
+    padding: 9px 8px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+
+  .reception-menu-link:hover {
+    transform: none;
+  }
+
+  .reception-menu-link.active::before {
+    top: 8px;
+    bottom: 8px;
+    left: -14px;
+    width: 3px;
+  }
+
+  .reception-menu-icon {
+    width: 19px;
+    flex-basis: 19px;
+    font-size: 17px;
+  }
+
+  .reception-logout {
+    margin-top: 0;
+    padding-top: 9px;
+    border-top: 1px solid transparent;
+  }
+
+  .reception-sidebar-footer {
+    margin-top: 14px;
+    padding: 10px 2px 0;
+    border-top: 1px solid #edf2f2;
+    font-size: 10px;
+  }
+
+  .reception-content {
+    width: 100%;
+    min-height: auto;
+    margin-left: 0;
+    padding: 24px 16px 17px;
+  }
+
+  .reception-topbar {
+    margin-bottom: 27px;
+  }
+
+  .reception-topbar-heading h1 {
+    font-size: 26px;
+  }
+
+  .reception-topbar-heading p {
+    font-size: 12px;
+  }
+
+  .reception-topbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .reception-btn {
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .reception-section {
+    margin-bottom: 28px;
+  }
+
+  .reception-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .reception-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .reception-section-heading p {
+    font-size: 11px;
+  }
+
+  .reception-refresh-btn {
+    min-height: 34px;
+    flex: 0 0 auto;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .reception-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .reception-card {
+    min-height: 200px;
+    padding: 15px 12px 13px;
+    border-radius: 12px;
+  }
+
+  .reception-card-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .reception-card-label {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .reception-card-value {
+    margin-top: 16px;
+    font-size: 28px;
+  }
+
+  .reception-card-value-text {
+    font-size: 23px;
+  }
+
+  .reception-card-description {
+    min-height: 43px;
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .reception-card-link {
+    padding-top: 10px;
+    font-size: 10px;
+  }
+
+  .reception-card-link span {
+    font-size: 14px;
+  }
+
+  .reception-quick-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reception-action-card {
+    gap: 12px;
+    padding: 15px 13px;
+    border-radius: 12px;
+  }
+
+  .reception-action-icon {
+    width: 41px;
+    height: 41px;
+    flex-basis: 41px;
+    border-radius: 11px;
+    font-size: 21px;
+  }
+
+  .reception-action-text h3 {
+    font-size: 12px;
+  }
+
+  .reception-action-text p {
+    font-size: 10px;
+  }
+
+  .reception-info-panel {
+    gap: 12px;
+    padding: 16px 14px;
+  }
+
+  .reception-info-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    border-radius: 11px;
+    font-size: 22px;
+  }
+
+  .reception-info-text {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .reception-info-text h3 {
+    font-size: 12px;
+  }
+
+  .reception-info-text p {
+    font-size: 10px;
+  }
+
+  .reception-info-link {
+    margin-left: 51px;
+    font-size: 10px;
+  }
+
+  .reception-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+    font-size: 9px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+  .reception-content {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .reception-cards {
+    gap: 8px;
+  }
+
+  .reception-card {
+    min-height: 193px;
+    padding: 12px 9px;
+  }
+
+  .reception-card-top {
+    gap: 5px;
+  }
+
+  .reception-card-label {
+    font-size: 7px;
+  }
+
+  .reception-card-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 18px;
+  }
+
+  .reception-card-value {
+    font-size: 25px;
+  }
+
+  .reception-card-value-text {
+    font-size: 21px;
+  }
+
+  .reception-card-description {
+    font-size: 9px;
+  }
+
+  .reception-card-link {
+    font-size: 9px;
+  }
+
+  .reception-topbar-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .reception-section-heading {
+    flex-direction: column;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .reception-dashboard *,
+  .reception-dashboard *::before,
+  .reception-dashboard *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

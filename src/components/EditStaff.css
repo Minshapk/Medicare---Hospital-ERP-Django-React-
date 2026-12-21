@@ -1,0 +1,588 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   MEDICARE EDIT STAFF
+========================================= */
+
+.edit-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 45px 25px;
+    box-sizing: border-box;
+    background: #f3f8f8;
+    color: #52686a;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.edit-container *,
+.edit-container *::before,
+.edit-container *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN FORM BOX
+========================================= */
+
+.edit-box {
+    width: 100%;
+    max-width: 680px;
+    padding: 35px;
+    border: 1px solid #e2eceb;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(24, 63, 67, 0.07);
+    transition: box-shadow 0.25s ease;
+}
+
+.edit-box:hover {
+    box-shadow: 0 14px 40px rgba(24, 63, 67, 0.09);
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    margin-bottom: 27px;
+    border: 1px solid #dce8e6;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #087f73;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    border-color: #087f73;
+    background: #e8f7f4;
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.edit-heading {
+    margin-bottom: 27px;
+}
+
+.edit-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #087f73;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.edit-heading h2 {
+    margin: 0;
+    color: #183f43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.edit-heading p {
+    margin: 9px 0 0;
+    color: #879999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ERROR & SUCCESS MESSAGES
+========================================= */
+
+.edit-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    animation: messageAppear 0.3s ease;
+}
+
+.edit-message-icon {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.edit-message p {
+    flex: 1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.edit-message button {
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.edit-error {
+    border: 1px solid #f3cccc;
+    background: #fff5f5;
+    color: #bd4545;
+}
+
+.edit-error .edit-message-icon {
+    background: #ffe1e1;
+    color: #bd4545;
+}
+
+.edit-error button {
+    color: #bd4545;
+}
+
+.edit-success {
+    border: 1px solid #c5e8d7;
+    background: #f0fbf5;
+    color: #168052;
+}
+
+.edit-success .edit-message-icon {
+    background: #d6f5e4;
+    color: #168052;
+}
+
+/* =========================================
+   FORM SECTION
+========================================= */
+
+.edit-form-section {
+    padding-bottom: 18px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #eaf0ef;
+}
+
+.edit-section-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #087f73;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.edit-form-section h3 {
+    margin: 0;
+    color: #183f43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.edit-form-section p {
+    margin: 7px 0 0;
+    color: #91a2a2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.edit-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-field label {
+    color: #365457;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.edit-field label span {
+    color: #e35b5b;
+}
+
+/* =========================================
+   INPUTS & SELECTS
+========================================= */
+
+.edit-field input,
+.edit-field select {
+    display: block;
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #dce8e6;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #183f43;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.edit-field input::placeholder {
+    color: #a2b2b2;
+    font-weight: 400;
+}
+
+.edit-field select {
+    cursor: pointer;
+}
+
+.edit-field input:hover,
+.edit-field select:hover {
+    border-color: #a8d0c9;
+}
+
+.edit-field input:focus,
+.edit-field select:focus {
+    border-color: #087f73;
+    box-shadow: 0 0 0 3px rgba(8, 127, 115, 0.10);
+    background: #ffffff;
+}
+
+.edit-field input:disabled,
+.edit-field select:disabled {
+    background: #f3f7f7;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.edit-cancel-btn,
+.update-btn {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Cancel */
+
+.edit-cancel-btn {
+    border: 1px solid #dce8e6;
+    background: #ffffff;
+    color: #627777;
+}
+
+.edit-cancel-btn:hover:not(:disabled) {
+    border-color: #aabdbb;
+    background: #f3f8f8;
+}
+
+/* Update */
+
+.update-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 155px;
+    border: 1px solid #087f73;
+    background: #087f73;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(8, 127, 115, 0.12);
+}
+
+.update-btn:hover:not(:disabled) {
+    border-color: #06685f;
+    background: #06685f;
+    box-shadow: 0 5px 15px rgba(8, 127, 115, 0.20);
+    transform: translateY(-2px);
+}
+
+.edit-cancel-btn:disabled,
+.update-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   BUTTON LOADER
+========================================= */
+
+.edit-button-loader,
+.edit-loader {
+    display: inline-block;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: editSpin 0.8s linear infinite;
+}
+
+.edit-button-loader {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+   LOADING BOX
+========================================= */
+
+.edit-loading-box {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.edit-loader {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 20px;
+    border: 4px solid #d9eeea;
+    border-top-color: #087f73;
+}
+
+.edit-loading-box h2 {
+    margin: 0;
+    color: #183f43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.edit-loading-box p {
+    margin: 9px 0 0;
+    color: #91a2a2;
+    font-size: 13px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.edit-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 21px;
+    margin-top: 27px;
+    border-top: 1px solid #eaf0ef;
+}
+
+.edit-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.edit-footer-brand span {
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #087f73;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.edit-footer-brand strong {
+    color: #183f43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.edit-footer p {
+    margin: 0;
+    color: #9aabab;
+    font-size: 11px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes editSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .edit-container {
+        padding: 30px 20px;
+    }
+
+    .edit-box {
+        max-width: 600px;
+        padding: 28px;
+    }
+
+    .edit-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+    .edit-container {
+        padding: 18px 12px;
+    }
+
+    .edit-box {
+        padding: 21px 16px;
+        border-radius: 13px;
+    }
+
+    .back-btn {
+        min-height: 38px;
+        margin-bottom: 22px;
+        font-size: 12px;
+    }
+
+    .edit-heading h2 {
+        font-size: 22px;
+    }
+
+    .edit-heading p {
+        font-size: 12px;
+    }
+
+    .edit-form-section h3 {
+        font-size: 15px;
+    }
+
+    .edit-box form {
+        gap: 16px;
+    }
+
+    .edit-field input,
+    .edit-field select {
+        height: 46px;
+        padding-left: 12px;
+        font-size: 12px;
+    }
+
+    .edit-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .edit-cancel-btn,
+    .update-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .edit-footer {
+        margin-top: 22px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 340px) {
+    .edit-container {
+        padding: 12px 9px;
+    }
+
+    .edit-box {
+        padding: 17px 12px;
+    }
+
+    .edit-heading h2 {
+        font-size: 20px;
+    }
+
+    .edit-eyebrow {
+        font-size: 9px;
+    }
+
+    .edit-message {
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-container *,
+    .edit-container *::before,
+    .edit-container *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
