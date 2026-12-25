@@ -1,3 +1,4 @@
+
 import React, { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
@@ -248,6 +249,7 @@ function AdminAppointmentList() {
     return (
         <div className="appointment-list-page">
             <main className="appointment-list-main">
+
                 {/* NAVIGATION */}
                 <div className="appointment-list-navigation">
                     <Link
@@ -259,7 +261,7 @@ function AdminAppointmentList() {
                     </Link>
 
                     <Link
-                        to="/add-appointment"
+                        to="/admin-add-appointment"
                         className="appointment-add-button"
                     >
                         <span aria-hidden="true">+</span>
@@ -393,7 +395,7 @@ function AdminAppointmentList() {
                             </p>
 
                             <Link
-                                to="/add-appointment"
+                                to="/admin-add-appointment"
                                 className="appointment-empty-add-button"
                             >
                                 <span aria-hidden="true">+</span>
@@ -497,7 +499,7 @@ function AdminAppointmentList() {
                                                 <td>
                                                     <div className="appointment-action-buttons">
                                                         <Link
-                                                            to={`/edit-appointment/${appointment.id}`}
+                                                            to={`/admin-edit-appointment/${appointment.id}`}
                                                             className="appointment-edit-button"
                                                             aria-label={`Edit appointment ${appointment.id}`}
                                                         >
@@ -556,6 +558,7 @@ function AdminAppointmentList() {
                     <strong>✚ Medicare</strong>
                     <span>Appointment Management</span>
                 </footer>
+
             </main>
         </div>
     );

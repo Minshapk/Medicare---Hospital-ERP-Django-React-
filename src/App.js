@@ -1,3 +1,4 @@
+
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -39,13 +40,17 @@ import AddAppointment from "./components/AddAppointment";
 import AppointmentList from "./components/AppointmentList";
 import EditAppointment from "./components/EditAppointment";
 import AdminAppointmentList from "./components/AdminAppointmentList";
+import AdminAddAppointment from "./components/AdminAddAppointment";
+import AdminEditAppointment from "./components/AdminEditAppointment";
+import AdminBillingList from "./components/AdminBillingList";
+import AdminViewBill from "./components/AdminViewBill";
 
 // Prescription
 import AddPrescription from "./components/AddPrescription";
 import PrescriptionList from "./components/PrescriptionList";
 import EditPrescription from "./components/EditPrescription";
 
-// Pharmacy and billing
+// Pharmacy and Billing
 import AddMedicine from "./components/AddMedicine";
 import MedicineList from "./components/MedicineList";
 import EditMedicine from "./components/EditMedicine";
@@ -60,181 +65,81 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         {/* Login */}
         <Route path="/" element={<Login />} />
 
         {/* Dashboards */}
-        <Route
-          path="/admin-dashboard"
-          element={<AdminDashboard />}
-        />
-
-        <Route
-          path="/doctor-dashboard"
-          element={<DoctorDashboard />}
-        />
-
-        <Route
-          path="/reception-dashboard"
-          element={<ReceptionDashboard />}
-        />
-
-        <Route
-          path="/pharmacy-dashboard"
-          element={<PharmacyDashboard />}
-        />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+        <Route path="/reception-dashboard" element={<ReceptionDashboard />} />
+        <Route path="/pharmacy-dashboard" element={<PharmacyDashboard />} />
 
         <Route path="/create-user" element={<CreateUser />} />
-
-        <Route path="/password-vault"element={<PasswordVault />} />
+        <Route path="/password-vault" element={<PasswordVault />} />
 
         {/* Staff */}
-        <Route
-          path="/staff-details"
-          element={<StaffDetails />}
-        />
-
-        <Route
-          path="/edit-staff/:id"
-          element={<EditStaff />}
-        />
+        <Route path="/staff-details" element={<StaffDetails />} />
+        <Route path="/edit-staff/:id" element={<EditStaff />} />
 
         {/* Home */}
         <Route path="/home" element={<Home />} />
 
         {/* Department */}
-        <Route
-          path="/add-department"
-          element={<AddDepartment />}
-        />
-
-        <Route
-          path="/departments"
-          element={<DepartmentList />}
-        />
-
-        <Route
-          path="/edit-department/:id"
-          element={<EditDepartment />}
-        />
+        <Route path="/add-department" element={<AddDepartment />} />
+        <Route path="/departments" element={<DepartmentList />} />
+        <Route path="/edit-department/:id" element={<EditDepartment />} />
 
         {/* Patient */}
-        <Route
-          path="/add-patient"
-          element={<AddPatient />}
-        />
-
-        <Route
-          path="/patients"
-          element={<PatientList />}
-        />
-
-        <Route
-          path="/edit-patient/:id"
-          element={<EditPatient />}
-        />
-        <Route path="/admin-patients"element={<AdminPatientList />}/>
+        <Route path="/add-patient" element={<AddPatient />} />
+        <Route path="/patients" element={<PatientList />} />
+        <Route path="/edit-patient/:id" element={<EditPatient />} />
+        <Route path="/admin-patients" element={<AdminPatientList />} />
 
         {/* Doctor */}
         <Route path="/doctors" element={<DoctorList />} />
-
-        <Route
-          path="/doctor/:id"
-          element={<DoctorProfile />}
-        />
-
-        <Route
-          path="/edit-doctor/:id"
-          element={<EditDoctor />}
-        />
-
-        <Route
-          path="/doctor-profile"
-          element={<DoctorProfile />}
-        />
-
-        <Route
-          path="/doctor-appointments"
-          element={<DoctorAppointments />}
-        />
-
-        <Route
-          path="/doctor-consulted"
-          element={<DoctorConsulted />}
-        />
-
-        <Route
-          path="/patient-history/:patientId"
-          element={<PatientHistory />}
-        />
+        <Route path="/doctor/:id" element={<DoctorProfile />} />
+        <Route path="/edit-doctor/:id" element={<EditDoctor />} />
+        <Route path="/doctor-profile" element={<DoctorProfile />} />
+        <Route path="/doctor-appointments" element={<DoctorAppointments />} />
+        <Route path="/doctor-consulted" element={<DoctorConsulted />} />
+        <Route path="/patient-history/:patientId" element={<PatientHistory />} />
 
         {/* Appointment */}
-        <Route
-          path="/add-appointment"
-          element={<AddAppointment />}
-        />
+        <Route path="/add-appointment" element={<AddAppointment />} />
+        <Route path="/appointments" element={<AppointmentList />} />
+        <Route path="/edit-appointment/:id" element={<EditAppointment />} />
 
-        <Route
-          path="/appointments"
-          element={<AppointmentList />}
-        />
-
-        <Route
-          path="/edit-appointment/:id"
-          element={<EditAppointment />}
-        />
-        <Route
-        path="/admin-appointments"
-        element={<AdminAppointmentList />}
-        />
+        {/* Admin Appointment */}
+        <Route path="/admin-appointments" element={<AdminAppointmentList />} />
+        <Route path="/admin-add-appointment" element={<AdminAddAppointment />} />
+        <Route path="/admin-edit-appointment/:id"element={<AdminEditAppointment />}/>
+        <Route path="/admin-billing-list"element={<AdminBillingList />}/>
+        <Route path="/admin-view-bill/:id"element={<AdminViewBill />}/>
+        
 
         {/* Prescription */}
-        <Route
-          path="/add-prescription"
-          element={<AddPrescription />}
-        />
-
-        <Route
-          path="/prescriptions"
-          element={<PrescriptionList />}
-        />
-
-        <Route
-          path="/edit-prescription/:id"
-          element={<EditPrescription />}
-        />
+        <Route path="/add-prescription" element={<AddPrescription />} />
+        <Route path="/prescriptions" element={<PrescriptionList />} />
+        <Route path="/edit-prescription/:id" element={<EditPrescription />} />
 
         {/* Pharmacy */}
-        <Route
-          path="/add-medicine"
-          element={<AddMedicine />}
-        />
-
-        <Route
-          path="/medicines"
-          element={<MedicineList />}
-        />
-
-        <Route
-          path="/edit-medicine/:id"
-          element={<EditMedicine />}
-        />
+        <Route path="/add-medicine" element={<AddMedicine />} />
+        <Route path="/medicines" element={<MedicineList />} />
+        <Route path="/edit-medicine/:id" element={<EditMedicine />} />
 
         {/* Billing */}
         <Route path="/billing" element={<Billing />} />
+        <Route path="/billing/:id" element={<BillDetail />} />
+        <Route path="/billing-list" element={<BillList />} />
 
-        <Route
-          path="/billing/:id"
-          element={<BillDetail />}
-        />
-
-        <Route
-          path="/billing-list"
-          element={<BillList />}
-        />
+        {/* Admin */}
         <Route path="/admin-billing" element={<AdminBilling />} />
-        <Route path="/admin-medicines"element={<AdminMedicineList />}/>
-        <Route path="/reception-doctors"element={<ReceptionDoctorList />}/>
+        <Route path="/admin-medicines" element={<AdminMedicineList />} />
+
+        {/* Reception */}
+        <Route path="/reception-doctors" element={<ReceptionDoctorList />} />
+
       </Routes>
     </BrowserRouter>
   );

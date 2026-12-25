@@ -4,7 +4,7 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import "./AdminBilling.css";
 
-function Billing() {
+function AdminBilling() {
     const navigate = useNavigate();
 
     const [patients, setPatients] = useState([]);
@@ -74,19 +74,23 @@ function Billing() {
                 setPatients(
                     Array.isArray(patientResponse.data)
                         ? patientResponse.data
+                        : Array.isArray(patientResponse.data?.results)
+                        ? patientResponse.data.results
                         : []
                 );
 
                 setMedicines(
                     Array.isArray(medicineResponse.data)
                         ? medicineResponse.data
+                        : Array.isArray(medicineResponse.data?.results)
+                        ? medicineResponse.data.results
                         : []
                 );
 
                 setError("");
             } catch (err) {
                 console.error(
-                    "Billing Load Error:",
+                    "Admin Billing Load Error:",
                     err.response?.data || err
                 );
 
@@ -198,7 +202,7 @@ function Billing() {
                 }
             );
 
-            console.log("BILLING PATIENT RESPONSE:", response.data);
+            console.log("ADMIN BILLING PATIENT RESPONSE:", response.data);
 
             const prescriptionData =
                 response.data?.prescription || null;
@@ -464,7 +468,7 @@ function Billing() {
                 }
             );
 
-            console.log("BILL CREATED:", response.data);
+            console.log("ADMIN BILL CREATED:", response.data);
 
             const total = Number(
                 response.data?.total_amount ?? grandTotal
@@ -528,7 +532,7 @@ function Billing() {
                         </Link>
 
                         <Link
-                            to="/billing-list"
+                            to="/admin-billing-list"
                             className="billing-list-button"
                         >
                             📋 Billing List →
@@ -579,7 +583,7 @@ function Billing() {
                     </Link>
 
                     <Link
-                        to="/billing-list"
+                        to="/admin-billing-list"
                         className="billing-list-button"
                     >
                         📋 Billing List →
@@ -1228,7 +1232,7 @@ function Billing() {
                                         type="button"
                                         className="billing-modal-see-btn"
                                         onClick={() =>
-                                            navigate(`/billing/${createdBillId}`)
+                                            navigate(`/admin-view-bill/${createdBillId}`)
                                         }
                                     >
                                         View Bill
@@ -1240,7 +1244,7 @@ function Billing() {
                                     className="billing-modal-ok-btn"
                                     onClick={() => {
                                         setShowSuccessModal(false);
-                                        navigate("/billing-list");
+                                        navigate("/admin-billing-list");
                                     }}
                                 >
                                     Done
@@ -1259,4 +1263,4 @@ function Billing() {
     );
 }
 
-export default Billing;
+export default AdminBilling;
